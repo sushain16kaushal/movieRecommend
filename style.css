@@ -1,0 +1,212 @@
+body {
+    background-color: #0f172a; /* Deep Dark Blue/Black */
+    color: #f8fafc;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+.title {
+    color: #38bdf8; /* Light blue accent */
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 30px;
+    text-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+}
+section {
+    padding: 40px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+#topbar{
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+.search{
+  background: #1e293b;
+    border: 2px solid #334155;
+  padding: 10px 15px;
+  width: 300px;
+  border: 1px solid #ccc;
+  border-radius: 25px;
+  outline: none;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+.search:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+    width: 400px; /* Expands on focus */
+}
+.dropdown{
+  background: linear-gradient(135deg,#3498db,#2980b9);
+  color: white;
+  padding: 10px 25px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+.dropdown:hover {
+  transform: translateY(+2px); /* Clickable feel */
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+ cursor: pointer;
+}
+.Menu{
+  position: relative;
+  margin: 0;
+}
+
+#Category{
+display: none;
+position: absolute;
+top: 100%;
+left: 0%;
+background-color: white;
+min-width: 200px;
+border-radius: 12px;
+overflow: hidden;
+box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+margin-top: 10px;
+z-index: 1000;
+}
+#Category a{
+  color: #333;
+  padding: 12px 20px;
+  text-decoration: none;
+  display: block;
+  border-bottom: 1px solid #f1f1f1;
+  transition: 0.2s;
+}
+#Category a:last-child{
+  border-bottom: none;
+}
+#Category a:hover {
+  background-color: #f8f9fa;
+  color: #3498db;
+  padding-left: 25px; /* Thoda slide hone wala effect */
+}
+
+.show{
+  display: block !important;
+  animation: fadeIn 0.3s ease; /* Khulte waqt animation */
+}
+/* Animation Effect */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.movie_set{
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: center;
+  margin: 5%;
+  text-align: center;
+  width: 90%;
+}
+.wishlist{
+    background: linear-gradient(135deg,#3498db,#2980b9);
+  color: white;
+  padding: 10px 25px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+.wishlist:hover{
+  transform: translateY(+2px); /* Clickable feel */
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+ cursor: pointer;
+}
+.movie_card{
+  width: 20%;
+  background: rgba(30, 41, 59, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  padding: 20px 25px;
+  transition: transform 0.3s ease;
+  border-radius: 20px;
+}
+.movie_card:hover{
+   transform: scale(1.05); /* Zoom effect */
+    border-color: #38bdf8;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+}
+.movie_card img{
+  border-radius: 20px;
+  width: 100%;
+  object-fit: cover;
+  height: 350px;
+}
+
+/* Disabled state for added movies */
+.wishlist:disabled {
+    background: #bdc3c7; /* Grey color */
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Remove button specific style */
+.remove {
+    background: #e74c3c; /* Red color */
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.remove:hover {
+    background: #c0392b;
+}
+.no-results {
+    width: 100%;
+    text-align: center;
+    padding: 50px;
+    color: #7f8c8d;
+    font-size: 1.2rem;
+    grid-column: 1 / -1; /* Agar aap grid use kar rahe hain */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+@media (max-width: 768px) {
+    .movie_card {
+        width: 45%; /* Mobile par 2 cards ek line mein */
+    }
+}
+@media (max-width: 480px) {
+    .movie_card {
+        width: 90%; /* Chhote phones par 1 card */
+    }
+}
+#watchlist_container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+    min-height: 150px; /* Thodi jagah hamesha rahegi */
+    align-items: center;
+}
+
+/* Jab p tag (message) dikhe tab ye style apply ho */
+#watchlist_container p {
+    color: #94a3b8; /* Faded Blue/Grey */
+    font-size: 1.2rem;
+    font-style: italic;
+    text-align: center;
+    width: 100%;
+    padding: 40px;
+    border: 2px dashed rgba(255, 255, 255, 0.1); /* Ek dotted border box */
+    border-radius: 15px;
+    background: rgba(30, 41, 59, 0.3);
+}

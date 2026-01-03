@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Recommedation</title>
+    <link href="style.css" rel="stylesheet">
+    <meta name="referrer" content="no-referrer">
+</head>
+<body>
+    <main>
+        <section id="topbar">
+   <h1 class="title">BingeBuddy</h1> 
+    <input class="search" placeholder="Search your movie">
+   <div class="Menu">
+    <button onclick="dropdown()" class="dropdown">Categories</button>
+    <div id="Category" class="Content">
+      <a href="#">All</a>
+    <a href="#">Action</a>
+    <a href="#">Comedy</a>
+    <a href="#">Drama</a>
+    <a href="#">Adventure</a>
+    <a href="#">Horror</a>
+    <a href="#">Sci-Fi</a>
+    <a href="#">Thriller</a>
+    </div>
+   </div>
+   </section>
+   <section id="Trending_Now" >
+    <h2 class="title">🔥 Popular Movies</h2>
+    <div class="movie_set" id="trending-container"></div>
+   </section>
+     <section id="Top-Rated">
+    <h2 class="title">⭐ Top Rated</h2>
+    <div class="movie_set" id="top-rated-container">
+    </div>
+   </section>
+     <section id="Recommedation" >
+    <h2 class="title">🎯 Recommendation</h2>
+    <div class="movie_set" id="recommendation-container">
+    </div>
+   </section>
+     <section id="Watchlist">
+    <h2 class="title">❤️ Your Watchlist</h2>
+    <div class="movie_set" id="watchlist_container">
+      <p>“Your watchlist is empty. Add movies to watch later.”</p>
+    </div>
+   </section>
+   </main>
+   <script src="index.js" ></script>
+</body>
+</html>
